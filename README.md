@@ -12,13 +12,15 @@ nothing for the two to fight over.
 
 - Decky Loader running, with the PowerDeck build that opens the socket.
 
-Get the plugin from
-[harryng0312/PowerDeck, `develop` branch](https://github.com/harryng0312/PowerDeck/tree/develop),
-and install it before this app. Its
-[Desktop Mode app section](https://github.com/harryng0312/PowerDeck/tree/develop#desktop-mode-app)
-has the steps.
+Install the plugin before this app: download
+[PowerDeck_ppt_fan.zip](https://github.com/harryng0312/PowerDeck/releases/latest/download/PowerDeck_ppt_fan.zip)
+and use Decky's "Install Plugin from ZIP File". The source is in
+[harryng0312/PowerDeck, `develop` branch](https://github.com/harryng0312/PowerDeck/tree/develop#desktop-mode-app).
 
 ## Install
+
+Download [PowerDeck_desktop.tar.gz](https://github.com/harryng0312/PowerDeckDesktop/releases/latest/download/PowerDeck_desktop.tar.gz)
+(Linux x86_64), then:
 
 ```bash
 tar -xzf PowerDeck_desktop.tar.gz
