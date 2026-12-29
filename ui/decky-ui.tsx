@@ -58,10 +58,11 @@ interface SliderFieldProps {
   step?: number;
   notchTicksVisible?: boolean;
   bottomSeparator?: "none" | "standard" | "thick";
+  disabled?: boolean;
   onChange?: (value: number) => void;
 }
 
-export function SliderField({ label, value, min, max, step = 1, onChange }: SliderFieldProps) {
+export function SliderField({ label, value, min, max, step = 1, disabled, onChange }: SliderFieldProps) {
   return (
     <label className="slider">
       <span>{label}</span>
@@ -72,6 +73,7 @@ export function SliderField({ label, value, min, max, step = 1, onChange }: Slid
         max={max}
         step={step}
         value={value}
+        disabled={disabled}
         onChange={(event) => onChange?.(Number(event.target.value))}
       />
     </label>
