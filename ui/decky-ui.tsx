@@ -116,7 +116,9 @@ export function ButtonItem({ children, disabled, onClick }: ButtonProps) {
   );
 }
 
-export function DialogButton({ children, onClick, style, ...rest }: ButtonProps & {
+export function DialogButton({ children, onClick, style, preferredFocus, ...rest }: ButtonProps & {
+  // Where the controller starts in Steam; nothing to do here.
+  preferredFocus?: boolean;
   style?: CSSProperties;
   "aria-label"?: string;
   "aria-selected"?: boolean;
