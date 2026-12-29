@@ -83,18 +83,20 @@ export function SliderField({ label, value, min, max, step = 1, disabled, onChan
 interface ToggleFieldProps {
   label?: ReactNode;
   description?: ReactNode;
+  disabled?: boolean;
   checked: boolean;
   onChange?: (checked: boolean) => void;
 }
 
-export function ToggleField({ label, description, checked, onChange }: ToggleFieldProps) {
+export function ToggleField({ label, description, checked, disabled, onChange }: ToggleFieldProps) {
   return (
     <label className="toggle">
       <span>
         {label}
         {description && <small>{description}</small>}
       </span>
-      <input type="checkbox" checked={checked} onChange={(event) => onChange?.(event.target.checked)} />
+      <input type="checkbox" checked={checked}
+        disabled={disabled} onChange={(event) => onChange?.(event.target.checked)} />
     </label>
   );
 }
@@ -124,4 +126,9 @@ export function DialogButton({ children, onClick, style, ...rest }: ButtonProps 
       {children}
     </button>
   );
+}
+
+// Steam's own modules do not exist here.
+export function findModuleExport(_filter: (value: any) => boolean): any {
+  return undefined;
 }
