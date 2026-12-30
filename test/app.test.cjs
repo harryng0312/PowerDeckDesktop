@@ -163,3 +163,40 @@ for (const [locked, message] of [
     assert.strictEqual(app.count("apply_settings"), 0);
   });
 }
+
+test("switches to the battery profile while plugged in, and back", async (t) => {
+  let view = null;
+  const sent = [];
+  const dom = new JSDOM('<div id="root"></div>', { runScripts: "outside-only", pretendToBeVisual: true });
+  const { window } = dom;
+  window.powerdeck = {
+    call: async (method, args) => {
+      if (method === "set_power_source_view") {
+        sent.push(args[0]);
+        view = args[0] === "ac" ? null : args[0];
+      }
+      const result = state(view === "battery" ? "111_battery" : "111_ac");
+      Object.assign(result, { ac_power: true, source_view: view });
+      return { ok: true, result: method === "get_state" ? result : true };
+    },
+  };
+  window.eval(bundle);
+  t.after(() => window.close());
+  const button = (name) => [...window.document.querySelectorAll("button")]
+    .find((b) => b.textContent.includes(name));
+  const text = () => window.document.body.textContent;
+  await wait(200);
+  assert.strictEqual(button("Plugged in").getAttribute("aria-pressed"), "true");
+  assert.doesNotMatch(text(), /while plugged in/);
+
+  button("Battery").click();
+  await wait(200);
+  assert.deepStrictEqual(sent, ["battery"]);
+  assert.strictEqual(button("Battery").getAttribute("aria-pressed"), "true");
+  assert.match(text(), /Using Battery profile while plugged in/);
+
+  button("Back to Plugged in").click();
+  await wait(200);
+  assert.deepStrictEqual(sent, ["battery", "ac"]);
+  assert.doesNotMatch(text(), /while plugged in/);
+});
