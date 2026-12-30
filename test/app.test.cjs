@@ -145,3 +145,21 @@ test("edits the custom fan curve and sends it only on Save", async (t) => {
   assert.deepStrictEqual(JSON.parse(JSON.stringify(sent)), [[[45, 25], [70, 60], [80, 80], [90, 100]]]);
   assert.doesNotMatch(doc.body.textContent, /Unsaved/);
 });
+
+for (const [locked, message] of [
+  ["secure_boot", /Turn off Secure Boot.*BitLocker/s],
+  ["intel", /Intel processors are not supported yet/],
+]) {
+  test(`shows only the lock screen when locked: ${locked}`, async (t) => {
+    const app = boot(t, (method) => {
+      const result = state();
+      result.device_info.locked = locked;
+      return { ok: true, result: method === "get_state" ? result : true };
+    });
+    await wait(200);
+    assert.match(app.text(), message);
+    assert.match(app.text(), /PowerDeck vtest/);
+    assert.doesNotMatch(app.text(), /Test handheld|Per-Game Profiles|TDP Control/);
+    assert.strictEqual(app.count("apply_settings"), 0);
+  });
+}
