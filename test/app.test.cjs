@@ -74,3 +74,74 @@ test("rests while hidden and re-reads as soon as it is seen again", async (t) =>
   await wait(200);
   assert.strictEqual(app.count("get_state"), before + 1, "one read at once");
 });
+
+test("edits the custom fan curve and sends it only on Save", async (t) => {
+  const defaults = [[45, 25], [60, 40], [70, 60], [80, 80], [90, 100]];
+  const fan = {
+    available: true, levels: ["auto", "custom", "default"], level: "custom",
+    curves: { custom: defaults, default: defaults },
+    custom_floor: [[40, 20], [60, 20], [70, 30], [80, 50], [90, 80]],
+    percent: 40, temp: 60, rpm: 1700, error: null,
+  };
+  const sent = [];
+  const dom = new JSDOM('<div id="root"></div>', { runScripts: "outside-only", pretendToBeVisual: true });
+  const { window } = dom;
+  window.Element.prototype.getBoundingClientRect = () => ({ left: 0, top: 0, width: 300, height: 190 });
+  window.powerdeck = {
+    call: async (method, args) => {
+      if (method === "get_state") {
+        const result = state();
+        result.capabilities.fan_control = fan;
+        return { ok: true, result };
+      }
+      if (method === "get_fan_status") return { ok: true, result: fan };
+      if (method === "set_fan_curve") {
+        sent.push(args[0]);
+        fan.curves = { ...fan.curves, custom: args[0] };
+        return { ok: true, result: args[0] };
+      }
+      return { ok: true, result: true };
+    },
+  };
+  window.eval(bundle);
+  t.after(() => window.close());
+  await wait(200);
+  const doc = window.document;
+  const click = async (label) => {
+    const button = [...doc.querySelectorAll("button")]
+      .find((b) => b.getAttribute("aria-label") === label || b.textContent === label);
+    assert.ok(button, `button ${label}`);
+    button.click();
+    await wait(50);
+  };
+  const points = () => [...doc.querySelectorAll('[role="slider"][aria-valuetext]')];
+  const tapSecondPoint = async () => {
+    const [clientX, clientY] = [+points()[1].getAttribute("cx"), +points()[1].getAttribute("cy")];
+    for (const type of ["pointerdown", "pointerup"]) {
+      doc.querySelector("[data-fan-graph]")
+        .dispatchEvent(new window.MouseEvent(type, { bubbles: true, clientX, clientY }));
+    }
+    await wait(50);
+  };
+
+  await click("Fan");
+  assert.strictEqual(points().length, 5);
+
+  await tapSecondPoint();
+  await click("Add");
+  assert.strictEqual(points().length, 6);
+  assert.match(doc.body.textContent, /Unsaved/);
+  assert.strictEqual(sent.length, 0);
+
+  await click("Discard");
+  assert.strictEqual(points().length, 5);
+
+  await tapSecondPoint();
+  await click("Delete");
+  await click("TDP");
+  await click("Fan");
+  assert.strictEqual(points().length, 4, "the draft survives leaving the tab");
+  await click("Save");
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(sent)), [[[45, 25], [70, 60], [80, 80], [90, 100]]]);
+  assert.doesNotMatch(doc.body.textContent, /Unsaved/);
+});

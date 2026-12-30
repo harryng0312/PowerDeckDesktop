@@ -12,6 +12,7 @@ const at = (...parts) => path.join(here, ...parts);
 const SWAPS = [
   [/^@decky\/ui$/, at("ui/decky-ui.tsx")],
   [/^@decky\/api$/, at("ui/decky-api.ts")],
+  [/^\.\.\/platform$/, at("ui/platform.ts")],
   [/^\.\/sections\/Updates$/, at("ui/DesktopUpdates.tsx")],
 ];
 

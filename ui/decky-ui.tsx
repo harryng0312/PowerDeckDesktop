@@ -37,6 +37,10 @@ interface FocusableProps {
   onActivate?: () => void;
   onCancel?: (evt: GamepadEvent) => void;
   onButtonDown?: (evt: GamepadEvent) => void;
+  onSecondaryButton?: (evt: GamepadEvent) => void;
+  onSecondaryActionDescription?: ReactNode;
+  onOptionsButton?: (evt: GamepadEvent) => void;
+  onOptionsActionDescription?: ReactNode;
   onGamepadDirection?: (evt: GamepadEvent) => unknown;
   onGamepadFocus?: () => void;
   onGamepadBlur?: () => void;
