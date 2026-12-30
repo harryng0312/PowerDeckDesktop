@@ -35,5 +35,5 @@ test("says the plugin is not running when there is no socket", async () => {
 
 test("copes with a connection closed without an answer", async (t) => {
   const { file } = await serve(t, "");
-  assert.deepStrictEqual(await call(file, "get_state", []), { ok: false, error: "PowerDeck sent an unreadable answer" });
+  assert.deepStrictEqual(await call(file, "get_state", []), { ok: false, error: "PowerDeck EX sent an unreadable answer" });
 });

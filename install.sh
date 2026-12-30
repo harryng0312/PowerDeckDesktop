@@ -16,7 +16,7 @@ shortcut="${desktop:-$HOME/Desktop}/powerdeck-desktop.desktop"
 if [ "${1:-}" = "--uninstall" ]; then
     rm -rf "$dest"
     rm -f "$menu" "$shortcut"
-    echo "PowerDeck Desktop removed."
+    echo "PowerDeck EX Desktop removed."
     exit 0
 fi
 
@@ -29,7 +29,7 @@ cp -R "$here/app/." "$dest/"
 cat > "$menu" <<EOF
 [Desktop Entry]
 Type=Application
-Name=PowerDeck
+Name=PowerDeck EX
 Comment=TDP, CPU, GPU and fan control
 Exec="$dest/powerdeck-desktop"
 Icon=preferences-system-power
@@ -41,6 +41,6 @@ cp "$menu" "$shortcut"
 # Desktops only launch a shortcut file that is marked as a program.
 chmod +x "$shortcut"
 
-echo "Installed. Open PowerDeck from the desktop icon or the application menu."
+echo "Installed. Open PowerDeck EX from the desktop icon or the application menu."
 [ -S /run/powerdeck-desktop.sock ] ||
-    echo "Note: the PowerDeck plugin is not answering yet. Install the new plugin zip in Decky first."
+    echo "Note: the PowerDeck EX plugin is not answering yet. Install the new plugin zip in Decky first."

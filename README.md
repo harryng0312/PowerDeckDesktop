@@ -1,4 +1,4 @@
-# PowerDeck Desktop
+# PowerDeck EX Desktop
 
 App để chỉnh plugin PowerDeck trong Desktop Mode bằng chuột hoặc cảm ứng. App không tự ghi vào phần cứng: nó gửi lệnh tới plugin đang chạy, nên cả hai dùng chung một bộ profile.
 

@@ -21,7 +21,7 @@ export function UpdatesSection({ locked }: { locked?: boolean }) {
         </PanelSectionRow>
       )}
       <PanelSectionRow>
-        <div className="version">PowerDeck v{state.plugin_version}</div>
+        <div className="version">PowerDeck EX v{state.plugin_version}</div>
       </PanelSectionRow>
     </PanelSection>
   );

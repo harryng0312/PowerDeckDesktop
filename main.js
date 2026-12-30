@@ -14,7 +14,7 @@ function open() {
     width: 480,
     height: 820,
     minWidth: 360,
-    title: "PowerDeck",
+    title: "PowerDeck EX",
     backgroundColor: "#0e141b",
     autoHideMenuBar: true,
     webPreferences: {

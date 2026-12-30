@@ -29,7 +29,7 @@ function adapt(state: any) {
 export function callable<Args extends unknown[], Result>(method: string) {
   return async (...args: Args): Promise<Result> => {
     const answer = await window.powerdeck.call(method, args);
-    if (!answer.ok) throw answer.error ?? "PowerDeck refused the request";
+    if (!answer.ok) throw answer.error ?? "PowerDeck EX refused the request";
     return (method === "get_state" ? adapt(answer.result) : answer.result) as Result;
   };
 }

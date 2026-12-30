@@ -158,7 +158,7 @@ for (const [locked, message] of [
     });
     await wait(200);
     assert.match(app.text(), message);
-    assert.match(app.text(), /PowerDeck vtest/);
+    assert.match(app.text(), /PowerDeck EX vtest/);
     assert.doesNotMatch(app.text(), /Test handheld|Per-Game Profiles|TDP Control/);
     assert.strictEqual(app.count("apply_settings"), 0);
   });
@@ -199,4 +199,12 @@ test("switches to the battery profile while plugged in, and back", async (t) => 
   await wait(200);
   assert.deepStrictEqual(sent, ["battery", "ac"]);
   assert.doesNotMatch(text(), /while plugged in/);
+});
+
+test("calls itself PowerDeck EX", async (t) => {
+  const app = boot(t, answering());
+  await wait(200);
+  const html = fs.readFileSync(path.join(root, "ui/index.html"), "utf8");
+  assert.match(html, /<title>PowerDeck EX<\/title>/);
+  assert.match(fs.readFileSync(path.join(root, "install.sh"), "utf8"), /^Name=PowerDeck EX$/m);
 });
