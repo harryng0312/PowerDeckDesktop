@@ -6,18 +6,20 @@ App để chỉnh plugin PowerDeck trong Desktop Mode bằng chuột hoặc cả
 
 <img src="https://raw.githubusercontent.com/harryng0312/PowerDeck/develop/images/screenshots/tdp.png" width="260" alt="PowerDeck Desktop">
 
-## Cài đặt
+## Chạy app (không cần cài)
 
-1. Cài [plugin PowerDeck](https://github.com/harryng0312/PowerDeck/releases/latest) trước.
-2. Tải [PowerDeck_desktop.tar.gz](https://github.com/harryng0312/PowerDeckDesktop/releases/latest/download/PowerDeck_desktop.tar.gz) (Linux x86_64).
+App này **không bắt buộc**, và cũng **không cần cài**: giải nén rồi chạy.
+
+1. Cài [plugin PowerDeck EX](https://github.com/harryng0312/PowerDeck/releases/latest) trước.
+2. Tải file `PowerDeck_desktop_<version>_EX.tar.gz` (Linux x86_64) từ [trang Releases](https://github.com/harryng0312/PowerDeckDesktop/releases/latest).
 3. Trong Konsole:
 
    ```bash
-   tar -xzf PowerDeck_desktop.tar.gz
-   bash PowerDeckDesktop/install.sh
+   tar -xzf PowerDeck_desktop_*_EX.tar.gz
+   ./PowerDeckDesktop/app/powerdeck-desktop
    ```
 
-Gỡ: `bash PowerDeckDesktop/install.sh --uninstall`
+**Tuỳ chọn:** muốn có biểu tượng ngoài Desktop và trong menu ứng dụng thì chạy `bash PowerDeckDesktop/install.sh` (không cần `sudo`). Gỡ bằng `bash PowerDeckDesktop/install.sh --uninstall`.
 
 ## Khác với panel trong Gaming Mode
 
